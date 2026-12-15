@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduFlow Academy — Plateforme Étudiante</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success: #16a34a;
+      --success-soft: #dcfce7;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --warning: #d97706;
+      --warning-soft: #fef3c7;
+      --radius: 14px;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      cursor: pointer;
+    }
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: var(--primary);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.1rem;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+    }
+    .brand-title { font-size: 1.12rem; font-weight: 800; color: var(--text); }
+    .brand-sub { font-size: 0.78rem; color: var(--muted); display: block; }
+
+    .nav-tabs {
+      display: flex;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+    .nav-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 0.55rem 0.95rem;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .nav-btn:hover { background: #f1f5f9; color: var(--text); }
+    .nav-btn.active { background: var(--primary-soft); color: var(--primary); }
+
+    .admin-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.86rem;
+      padding: 0.5rem 0.85rem;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .admin-trigger:hover { border-color: var(--primary); color: var(--primary); }
+
+    /* Layout */
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 3.5rem;
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, #0f172a 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 2rem;
+      margin-bottom: 1.75rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+    .hero h1 { font-size: 1.75rem; font-weight: 800; margin-bottom: 0.4rem; }
+    .hero p { opacity: 0.9; max-width: 620px; font-size: 0.98rem; }
+    .hero-stats {
+      display: flex;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+    .stat-pill {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 0.7rem 1rem;
+      border-radius: 12px;
+      min-width: 110px;
+      text-align: center;
+    }
+    .stat-pill strong { display: block; font-size: 1.35rem; font-weight: 800; }
+    .stat-pill span { font-size: 0.78rem; opacity: 0.88; }
+
+    /* Controls */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.25rem;
+    }
+    .search-input, .select-input, .form-input, .form-textarea {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 0.65rem 0.9rem;
+      font-size: 0.94rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+    .search-input:focus, .select-input:focus, .form-input:focus, .form-textarea:focus {
+      border-color: var(--primary);
+    }
+    .search-input { flex: 1; min-width: 220px; max-width: 420px; }
+    .chips {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 0.42rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Cards Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 1.15rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.09);
+    }
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .badge-success { background: var(--success-soft); color: var(--success); }
+    .badge-warning { background: var(--warning-soft); color: var(--warning); }
+    .badge-danger { background: var(--danger-soft); color: var(--danger); }
+    .badge-neutral { background: #f1f5f9; color: var(--muted); }
+
+    .card h3 { font-size: 1.08rem; font-weight: 750; color: var(--text); }
+    .card p { font-size: 0.9rem; color: var(--muted); flex: 1; }
+    .card-actions {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-top: 0.35rem;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      border: none;
+      border-radius: 10px;
+      padding: 0.6rem 1rem;
+      font-weight: 650;
+      font-size: 0.88rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.16s ease;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { filter: brightness(0.92); }
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-sm { padding: 0.42rem 0.72rem; font-size: 0.82rem; }
+
+    /* Course Detail / Video */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+    .video-wrap {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%;
+      background: #0f172a;
+      border-radius: 12px;
+      overflow: hidden;
+      margin: 1rem 0;
+    }
+    .video-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    .summary-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.15rem;
+      white-space: pre-line;
+      font-size: 0.94rem;
+      margin-top: 1rem;
+    }
+
+    /* Quiz */
+    .quiz-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1.25rem;
+    }
+    .timer-pill {
+      background: var(--warning-soft);
+      color: var(--warning);
+      font-weight: 800;
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+    .question-box {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.15rem;
+      margin-bottom: 1rem;
+    }
+    .option-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 0.75rem 1rem;
+      margin-top: 0.55rem;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      cursor: pointer;
+      font-size: 0.94rem;
+      transition: all 0.15s ease;
+    }
+    .option-btn:hover { border-color: var(--primary); background: var(--primary-soft); }
+    .option-btn.selected { border-color: var(--primary); background: var(--primary-soft); font-weight: 650; }
+    .option-btn.correct { border-color: var(--success); background: var(--success-soft); color: #14532d; }
+    .option-btn.wrong { border-color: var(--danger); background: var(--danger-soft); color: #7f1d1d; }
+
+    /* Progress Bar */
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 0.65rem 0;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    /* Announcements */
+    .announcement-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--primary);
+      border-radius: 12px;
+      padding: 1.15rem 1.25rem;
+      margin-bottom: 0.9rem;
+      box-shadow: var(--shadow);
+    }
+    .announcement-item.important { border-left-color: var(--danger); }
+
+    /* Modal & Admin */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 920px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 1.5rem;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+    }
+    .modal-sm { max-width: 420px; }
+    .admin-tabs {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.85rem;
+      margin: 1rem 0 1.25rem;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 0.85rem;
+    }
+    .form-group { display: flex; flex-direction: column; gap: 0.35rem; margin-bottom: 0.75rem; }
+    .form-group label { font-size: 0.84rem; font-weight: 650; color: var(--text); }
+    .form-textarea { min-height: 90px; resize: vertical; }
+    .list-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.75rem 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 0.55rem;
+      flex-wrap: wrap;
+    }
+    .code-box {
+      width: 100%;
+      min-height: 190px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.8rem;
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 10px;
+      padding: 0.9rem;
+      border: none;
+    }
+    .toast {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      background: #0f172a;
+      color: #fff;
+      padding: 0.75rem 1.15rem;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      z-index: 200;
+      display: none;
+    }
+    .toast.show { display: block; }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.84rem;
+      padding: 1.5rem 1rem 2.5rem;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 640px) {
+      .hero { padding: 1.35rem; }
+      .hero h1 { font-size: 1.4rem; }
+      .nav-container { padding: 0.75rem 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <div class="brand" onclick="switchTab('courses')">
+        <div class="brand-logo" id="brandInitials">EF</div>
+        <div>
+          <div class="brand-title" id="brandName">EduFlow Academy</div>
+          <span class="brand-sub" id="brandTagline">Plateforme d'apprentissage gratuite</span>
+        </div>
+      </div>
+      <nav class="nav-tabs" aria-label="Navigation principale">
+        <button class="nav-btn active" data-tab="courses" onclick="switchTab('courses')">📚 Cours</button>
+        <button class="nav-btn" data-tab="quizzes" onclick="switchTab('quizzes')">⏱️ Quiz</button>
+        <button class="nav-btn" data-tab="announcements" onclick="switchTab('announcements')">📢 Annonces</button>
+        <button class="nav-btn" data-tab="progress" onclick="switchTab('progress')">📈 Ma Progression</button>
+      </nav>
+      <button class="admin-trigger" onclick="openAdminGate()">🔒 Admin</button>
+    </div>
+  </header>
+
+  <main id="appRoot"></main>
+
+  <footer>
+    <span id="footerName">EduFlow Academy</span> — Hébergement statique haute capacité (100 % gratuit, zéro serveur, progression locale).
+  </footer>
+
+  <!-- PIN Modal -->
+  <div class="modal-backdrop" id="pinModal">
+    <div class="modal modal-sm">
+      <h2 style="margin-bottom:0.4rem;">🔒 Accès Administrateur</h2>
+      <p style="color:var(--muted);font-size:0.9rem;margin-bottom:1rem;">Entrez votre code PIN pour gérer les cours, quiz et publier sur GitHub.</p>
+      <div class="form-group">
+        <label for="pinInput">Code PIN (par défaut : 1234)</label>
+        <input id="pinInput" class="form-input" type="password" placeholder="••••" onkeydown="if(event.key==='Enter') verifyPin()" />
+      </div>
+      <p id="pinError" style="color:var(--danger);font-size:0.85rem;margin-bottom:0.75rem;display:none;">Code PIN incorrect.</p>
+      <div style="display:flex;gap:0.5rem;justify-content:flex-end;">
+        <button class="btn btn-outline" onclick="closeModal('pinModal')">Annuler</button>
+        <button class="btn btn-primary" onclick="verifyPin()">Se connecter</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Panel Modal -->
+  <div class="modal-backdrop" id="adminModal">
+    <div class="modal">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;">
+        <div>
+          <h2>⚙️ Espace Administrateur</h2>
+          <p style="color:var(--muted);font-size:0.86rem;">Modifiez votre contenu puis exportez <code>data.json</code> dans l'onglet 5 pour publier sur GitHub.</p>
+        </div>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('adminModal')">✕ Fermer</button>
+      </div>
+      <div class="admin-tabs">
+        <button class="nav-btn active" data-atab="courses" onclick="switchAdminTab('courses')">1. Cours</button>
+        <button class="nav-btn" data-atab="quizzes" onclick="switchAdminTab('quizzes')">2. Quiz</button>
+        <button class="nav-btn" data-atab="announcements" onclick="switchAdminTab('announcements')">3. Annonces</button>
+        <button class="nav-btn" data-atab="settings" onclick="switchAdminTab('settings')">4. Paramètres</button>
+        <button class="nav-btn" data-atab="publish" onclick="switchAdminTab('publish')">5. Publier sur GitHub</button>
+      </div>
+      <div id="adminBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const FALLBACK_DATA = {"settings": {"platformName": "EduFlow Academy", "tagline": "Plateforme d'apprentissage gratuite, rapide et accessible à tous", "primaryColor": "#2563eb", "adminPin": "1234"}, "announcements": [{"id": "ann-1", "title": "Bienvenue sur la plateforme EduFlow Academy !", "date": "2026-12-15", "priority": "important", "content": "Tous les cours, vidéos et quiz chronométrés sont désormais accessibles gratuitement 24h/24. Pensez à marquer chaque cours comme terminé pour suivre votre progression."}, {"id": "ann-2", "title": "Nouveaux examens blancs ajoutés cette semaine", "date": "2026-12-12", "priority": "normal", "content": "Trois nouveaux quiz chronométrés avec correction détaillée sont disponibles dans l'onglet Quiz pour préparer vos contrôles."}], "courses": [{"id": "course-1", "title": "Fonctions exponentielles et logarithmes", "subject": "Mathématiques", "level": "Terminale / Bac", "duration": "45 min", "description": "Maîtrisez les propriétés fondamentales, les limites remarquables, les dérivées et l'étude complète des fonctions exponentielles et logarithmes.", "youtubeUrl": "https://www.youtube.com/watch?v=dQw4w9WgXcQ", "pdfUrl": "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf", "summary": "Points clés :\n- Définition et domaine de définition de ln(x) et exp(x)\n- Règles de calcul algébrique\n- Croissances comparées en +∞ et en 0\n- Résolution d'équations et d'inéquations types examen."}, {"id": "course-2", "title": "Les lois de Newton et mécanique du point", "subject": "Physique-Chimie", "level": "Terminale / Bac", "duration": "50 min", "description": "Comprenez les trois lois de Newton, le bilan des forces, le mouvement sur un plan incliné et les chutes libres avec exercices corrigés.", "youtubeUrl": "https://www.youtube.com/watch?v=kKKM8Y-u7ds", "pdfUrl": "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf", "summary": "Points clés :\n- Principe d'inertie (1ère loi)\n- Relation fondamentale de la dynamique : ΣF = m·a\n- Principe des actions réciproques\n- Méthode de projection sur un repère orthonormé."}, {"id": "course-3", "title": "Génétique et expression de l'information génétique", "subject": "SVT", "level": "Terminale / Bac", "duration": "40 min", "description": "De l'ADN aux protéines : transcription, traduction, code génétique et mécanismes des mutations cellulaires.", "youtubeUrl": "https://www.youtube.com/watch?v=gG7uCskUOrA", "pdfUrl": "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf", "summary": "Points clés :\n- Structure de l'ADN et réplication semi-conservative\n- Synthèse de l'ARNm dans le noyau\n- Traduction par les ribosomes dans le cytoplasme."}, {"id": "course-4", "title": "Introduction à l'algorithmique et Python", "subject": "Informatique", "level": "Université / Prépa", "duration": "55 min", "description": "Apprenez les bases solides de la programmation : variables, boucles, fonctions, listes et complexité algorithmique.", "youtubeUrl": "https://www.youtube.com/watch?v=rfscVS0vtbw", "pdfUrl": "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf", "summary": "Points clés :\n- Types de données et conditions (if / elif / else)\n- Boucles for et while\n- Découpage en fonctions réutilisables\n- Bonnes pratiques de débogage."}, {"id": "course-5", "title": "Méthodologie de la dissertation et synthèse", "subject": "Français", "level": "Lycée / Bac", "duration": "35 min", "description": "Structurez efficacement votre introduction, construisez un plan dialectique solide et soignez les transitions pour maximiser votre note.", "youtubeUrl": "https://www.youtube.com/watch?v=2t_2G1s1f5k", "pdfUrl": "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf", "summary": "Points clés :\n- Analyser le sujet et formuler une problématique claire\n- Construire 2 ou 3 grandes parties équilibrées\n- Rédiger une conclusion avec ouverture pertinente."}, {"id": "course-6", "title": "Anglais académique : Grammaire & Essai", "subject": "Anglais", "level": "Tous niveaux", "duration": "30 min", "description": "Maîtrisez les temps essentiels, les connecteurs logiques et la structure d'un paragraphe argumentatif en anglais.", "youtubeUrl": "https://www.youtube.com/watch?v=juKd26qkNAw", "pdfUrl": "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf", "summary": "Points clés :\n- Present Perfect vs Past Simple\n- Connecteurs logiques (However, Furthermore, Therefore)\n- Structurer un essai clair (Topic sentence + Example)."}], "quizzes": [{"id": "quiz-1", "title": "Quiz Express : Exponentielle & Logarithme", "subject": "Mathématiques", "timeLimitMinutes": 5, "questions": [{"question": "Quelle est la dérivée de la fonction f(x) = ln(x) pour x > 0 ?", "options": ["1/x", "e^x", "x", "-1/x²"], "correctIndex": 0, "explanation": "La dérivée de ln(x) sur ]0, +∞[ est bien 1/x."}, {"question": "Quelle est la valeur de e^0 ?", "options": ["0", "1", "e", "Indéterminée"], "correctIndex": 1, "explanation": "Pour tout nombre non nul élevé à la puissance 0, le résultat vaut 1, donc e^0 = 1."}, {"question": "Pour a > 0 et b > 0, à quoi est égal ln(a × b) ?", "options": ["ln(a) × ln(b)", "ln(a) - ln(b)", "ln(a) + ln(b)", "ln(a)^b"], "correctIndex": 2, "explanation": "Le logarithme transforme un produit en somme : ln(a × b) = ln(a) + ln(b)."}]}, {"id": "quiz-2", "title": "Quiz Physique : Lois de Newton", "subject": "Physique-Chimie", "timeLimitMinutes": 5, "questions": [{"question": "Quelle est l'unité de la force dans le Système International (SI) ?", "options": ["Le Joule (J)", "Le Watt (W)", "Le Newton (N)", "Le Pascal (Pa)"], "correctIndex": 2, "explanation": "L'unité internationale de force est le Newton (N), équivalent à 1 kg·m·s⁻²."}, {"question": "Selon la deuxième loi de Newton, si la somme des forces est nulle dans un référentiel galiléen, alors :", "options": ["Le corps accélère constamment", "Le vecteur vitesse est constant", "La masse devient nulle", "Le corps s'arrête immédiatement"], "correctIndex": 1, "explanation": "Si ΣF = 0, alors l'accélération a = 0, donc le vecteur vitesse est constant (repos ou mouvement rectiligne uniforme)."}, {"question": "Que vaut approximativement l'intensité de la pesanteur g sur Terre ?", "options": ["3,14 m/s²", "9,81 m/s²", "15,2 m/s²", "1,62 m/s²"], "correctIndex": 1, "explanation": "À la surface de la Terre, g ≈ 9,81 m/s² (souvent arrondi à 9,8 ou 10 m/s² en exercice)."}]}, {"id": "quiz-3", "title": "Quiz Informatique : Bases de Python", "subject": "Informatique", "timeLimitMinutes": 5, "questions": [{"question": "Quel mot-clé permet de définir une fonction en Python ?", "options": ["function", "func", "def", "define"], "correctIndex": 2, "explanation": "En Python, on déclare toujours une fonction avec le mot-clé 'def'."}, {"question": "Que renvoie len([10, 20, 30, 40]) en Python ?", "options": ["3", "4", "40", "100"], "correctIndex": 1, "explanation": "La fonction len() renvoie le nombre d'éléments dans la liste, soit 4."}, {"question": "Quel symbole introduit un commentaire sur une ligne en Python ?", "options": ["//", "/*", "#", "--"], "correctIndex": 2, "explanation": "En Python, le caractère dièse (#) sert à écrire un commentaire."}]}]};
+
+    let appData = JSON.parse(JSON.stringify(FALLBACK_DATA));
+    let currentTab = 'courses';
+    let selectedSubject = 'Toutes';
+    let searchQuery = '';
+    let activeCourseId = null;
+    let activeQuiz = null;
+    let quizAnswers = {};
+    let quizSubmitted = false;
+    let quizTimerInterval = null;
+    let quizSecondsLeft = 0;
+    let currentAdminTab = 'courses';
+    let editingCourseId = null;
+
+    // Local student progress (0 server calls!)
+    const PROGRESS_KEY = 'eduflow_student_progress_v1';
+    const DRAFT_DATA_KEY = 'eduflow_admin_draft_v1';
+
+    function getProgress() {
+      try {
+        return JSON.parse(localStorage.getItem(PROGRESS_KEY)) || { completedCourses: [], quizScores: {} };
+      } catch {
+        return { completedCourses: [], quizScores: {} };
+      }
+    }
+
+    function saveProgress(prog) {
+      localStorage.setItem(PROGRESS_KEY, JSON.stringify(prog));
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.classList.remove('show'), 2800);
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function extractYoutubeEmbed(url) {
+      if (!url) return null;
+      const m = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+      return m ? `https://www.youtube.com/embed/${m[1]}` : null;
+    }
+
+    function applyBranding() {
+      const s = appData.settings || {};
+      const primary = s.primaryColor || '#2563eb';
+      document.documentElement.style.setProperty('--primary', primary);
+      const name = s.platformName || 'EduFlow Academy';
+      document.title = name + ' — Plateforme Étudiante';
+      document.getElementById('brandName').textContent = name;
+      document.getElementById('footerName').textContent = name;
+      document.getElementById('brandTagline').textContent = s.tagline || '';
+      const initials = name.split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('') || 'EF';
+      document.getElementById('brandInitials').textContent = initials;
+    }
+
+    async function loadPlatformData() {
+      try {
+        const res = await fetch('./data.json?v=' + Date.now(), { cache: 'no-store' });
+        if (res.ok) {
+          const remote = await res.json();
+          if (remote && Array.isArray(remote.courses)) {
+            appData = remote;
+          }
+        }
+      } catch (e) {
+        // Fallback to embedded data if opened offline via file://
+      }
+      applyBranding();
+      render();
+    }
+
+    function switchTab(tab) {
+      stopQuizTimer();
+      currentTab = tab;
+      activeCourseId = null;
+      activeQuiz = null;
+      document.querySelectorAll('header .nav-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.tab === tab);
+      });
+      render();
+    }
+
+    function render() {
+      const root = document.getElementById('appRoot');
+      if (currentTab === 'courses') {
+        if (activeCourseId) renderCourseDetail(root);
+        else renderCoursesList(root);
+      } else if (currentTab === 'quizzes') {
+        if (activeQuiz) renderQuizRunner(root);
+        else renderQuizzesList(root);
+      } else if (currentTab === 'announcements') {
+        renderAnnouncements(root);
+      } else if (currentTab === 'progress') {
+        renderProgress(root);
+      }
+    }
+
+    function renderCoursesList(root) {
+      const prog = getProgress();
+      const subjects = ['Toutes', ...new Set(appData.courses.map(c => c.subject).filter(Boolean))];
+      const filtered = appData.courses.filter(c => {
+        const matchSub = selectedSubject === 'Toutes' || c.subject === selectedSubject;
+        const q = searchQuery.trim().toLowerCase();
+        const matchQ = !q || c.title.toLowerCase().includes(q) || c.subject.toLowerCase().includes(q) || (c.description || '').toLowerCase().includes(q);
+        return matchSub && matchQ;
+      });
+
+      root.innerHTML = `
+        <section class="hero">
+          <div>
+            <h1>${escapeHtml(appData.settings.platformName)}</h1>
+            <p>${escapeHtml(appData.settings.tagline)}</p>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-pill"><strong>${appData.courses.length}</strong><span>Cours</span></div>
+            <div class="stat-pill"><strong>${appData.quizzes.length}</strong><span>Quiz</span></div>
+            <div class="stat-pill"><strong>${prog.completedCourses.length}/${appData.courses.length}</strong><span>Terminés</span></div>
+          </div>
+        </section>
+
+        <div class="toolbar">
+          <input class="search-input" type="search" placeholder="🔍 Rechercher un cours ou une matière..." value="${escapeHtml(searchQuery)}" oninput="searchQuery=this.value; renderCoursesGridOnly()" />
+          <div class="chips">
+            ${subjects.map(s => `<button class="chip ${s === selectedSubject ? 'active' : ''}" onclick="selectedSubject='${escapeHtml(s).replace(/'/g, "\\'")}'; render()">${escapeHtml(s)}</button>`).join('')}
+          </div>
+        </div>
+
+        <div class="grid" id="coursesGrid">
+          ${renderCourseCardsHtml(filtered, prog)}
+        </div>
+      `;
+    }
+
+    function renderCoursesGridOnly() {
+      const prog = getProgress();
+      const filtered = appData.courses.filter(c => {
+        const matchSub = selectedSubject === 'Toutes' || c.subject === selectedSubject;
+        const q = searchQuery.trim().toLowerCase();
+        const matchQ = !q || c.title.toLowerCase().includes(q) || c.subject.toLowerCase().includes(q) || (c.description || '').toLowerCase().includes(q);
+        return matchSub && matchQ;
+      });
+      const grid = document.getElementById('coursesGrid');
+      if (grid) grid.innerHTML = renderCourseCardsHtml(filtered, prog);
+    }
+
+    function renderCourseCardsHtml(courses, prog) {
+      if (!courses.length) {
+        return `<div class="panel" style="grid-column:1/-1;text-align:center;color:var(--muted);">Aucun cours ne correspond à votre recherche.</div>`;
+      }
+      return courses.map(c => {
+        const done = prog.completedCourses.includes(c.id);
+        return `
+          <article class="card">
+            <div class="card-top">
+              <span class="badge">${escapeHtml(c.subject)}</span>
+              <span class="badge ${done ? 'badge-success' : 'badge-neutral'}">${done ? '✓ Terminé' : escapeHtml(c.duration || 'Cours')}</span>
+            </div>
+            <h3>${escapeHtml(c.title)}</h3>
+            <p>${escapeHtml(c.description)}</p>
+            <div style="font-size:0.8rem;color:var(--muted);">🎓 ${escapeHtml(c.level || 'Tous niveaux')}</div>
+            <div class="card-actions">
+              <button class="btn btn-primary" onclick="openCourse('${c.id}')">Ouvrir le cours</button>
+              ${c.pdfUrl ? `<a class="btn btn-outline" href="${escapeHtml(c.pdfUrl)}" target="_blank" rel="noopener">📄 PDF</a>` : ''}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function openCourse(id) {
+      activeCourseId = id;
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderCourseDetail(root) {
+      const c = appData.courses.find(x => x.id === activeCourseId);
+      if (!c) { activeCourseId = null; render(); return; }
+      const prog = getProgress();
+      const done = prog.completedCourses.includes(c.id);
+      const embedUrl = extractYoutubeEmbed(c.youtubeUrl);
+
+      root.innerHTML = `
+        <button class="btn btn-outline btn-sm" style="margin-bottom:1rem;" onclick="activeCourseId=null; render()">← Retour aux cours</button>
+        <div class="panel">
+          <div class="card-top" style="margin-bottom:0.75rem;">
+            <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+              <span class="badge">${escapeHtml(c.subject)}</span>
+              <span class="badge badge-neutral">${escapeHtml(c.level || 'Tous niveaux')}</span>
+              <span class="badge badge-neutral">⏱️ ${escapeHtml(c.duration || '')}</span>
+            </div>
+            <button class="btn ${done ? 'btn-success' : 'btn-outline'}" onclick="toggleCourseComplete('${c.id}')">
+              ${done ? '✓ Cours terminé' : '○ Marquer comme terminé'}
+            </button>
+          </div>
+          <h1 style="font-size:1.55rem;margin-bottom:0.4rem;">${escapeHtml(c.title)}</h1>
+          <p style="color:var(--muted);">${escapeHtml(c.description)}</p>
+
+          ${embedUrl ? `<div class="video-wrap"><iframe src="${embedUrl}" allowfullscreen loading="lazy" title="${escapeHtml(c.title)}"></iframe></div>` : ''}
+
+          <div style="display:flex;gap:0.65rem;flex-wrap:wrap;margin-top:0.85rem;">
+            ${c.pdfUrl ? `<a class="btn btn-primary" href="${escapeHtml(c.pdfUrl)}" target="_blank" rel="noopener">📄 Télécharger / Ouvrir le PDF</a>` : ''}
+            ${c.youtubeUrl ? `<a class="btn btn-outline" href="${escapeHtml(c.youtubeUrl)}" target="_blank" rel="noopener">▶ Voir sur YouTube</a>` : ''}
+          </div>
+
+          ${c.summary ? `<div class="summary-box"><strong>📝 Résumé du cours</strong>
+
+${escapeHtml(c.summary)}</div>` : ''}
+        </div>
+      `;
+    }
+
+    function toggleCourseComplete(id) {
+      const prog = getProgress();
+      const idx = prog.completedCourses.indexOf(id);
+      if (idx >= 0) {
+        prog.completedCourses.splice(idx, 1);
+        showToast('Cours retiré des cours terminés.');
+      } else {
+        prog.completedCourses.push(id);
+        showToast('Bravo ! Cours marqué comme terminé.');
+      }
+      saveProgress(prog);
+      render();
+    }
+
+    /* QUIZZES */
+    function renderQuizzesList(root) {
+      const prog = getProgress();
+      root.innerHTML = `
+        <h2 style="font-size:1.45rem;margin-bottom:0.35rem;">⏱️ Quiz chronométrés</h2>
+        <p style="color:var(--muted);margin-bottom:1.25rem;">Testez vos connaissances avec correction détaillée immédiate.</p>
+        <div class="grid">
+          ${appData.quizzes.map(q => {
+            const best = prog.quizScores[q.id];
+            return `
+              <article class="card">
+                <div class="card-top">
+                  <span class="badge">${escapeHtml(q.subject)}</span>
+                  <span class="badge badge-warning">⏱️ ${q.timeLimitMinutes || 5} min</span>
+                </div>
+                <h3>${escapeHtml(q.title)}</h3>
+                <p>${q.questions.length} questions à choix multiple avec explications.</p>
+                ${best !== undefined ? `<div class="badge badge-success" style="align-self:flex-start;">Meilleur score : ${best}%</div>` : ''}
+                <div class="card-actions">
+                  <button class="btn btn-primary" onclick="startQuiz('${q.id}')">Démarrer le quiz</button>
+                </div>
+              </article>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function startQuiz(id) {
+      const q = appData.quizzes.find(x => x.id === id);
+      if (!q) return;
+      activeQuiz = q;
+      quizAnswers = {};
+      quizSubmitted = false;
+      quizSecondsLeft = (q.timeLimitMinutes || 5) * 60;
+      stopQuizTimer();
+      quizTimerInterval = setInterval(() => {
+        quizSecondsLeft--;
+        const el = document.getElementById('quizTimer');
+        if (el) el.textContent = formatTime(Math.max(0, quizSecondsLeft));
+        if (quizSecondsLeft <= 0) {
+          submitQuiz();
+        }
+      }, 1000);
+      render();
+    }
+
+    function stopQuizTimer() {
+      if (quizTimerInterval) {
+        clearInterval(quizTimerInterval);
+        quizTimerInterval = null;
+      }
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function selectAnswer(qIdx, optIdx) {
+      if (quizSubmitted) return;
+      quizAnswers[qIdx] = optIdx;
+      render();
+    }
+
+    function submitQuiz() {
+      if (!activeQuiz || quizSubmitted) return;
+      stopQuizTimer();
+      quizSubmitted = true;
+      let correct = 0;
+      activeQuiz.questions.forEach((item, i) => {
+        if (quizAnswers[i] === item.correctIndex) correct++;
+      });
+      const pct = Math.round((correct / Math.max(1, activeQuiz.questions.length)) * 100);
+      const prog = getProgress();
+      const prev = prog.quizScores[activeQuiz.id] ?? -1;
+      if (pct > prev) prog.quizScores[activeQuiz.id] = pct;
+      saveProgress(prog);
+      showToast(`Quiz terminé : ${correct}/${activeQuiz.questions.length} (${pct}%)`);
+      render();
+    }
+
+    function renderQuizRunner(root) {
+      const q = activeQuiz;
+      let scoreHtml = '';
+      if (quizSubmitted) {
+        let correct = 0;
+        q.questions.forEach((item, i) => { if (quizAnswers[i] === item.correctIndex) correct++; });
+        const pct = Math.round((correct / Math.max(1, q.questions.length)) * 100);
+        scoreHtml = `
+          <div style="background:var(--primary-soft);border:1px solid var(--primary);border-radius:12px;padding:1rem;margin-bottom:1.25rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.75rem;">
+            <div>
+              <strong style="font-size:1.1rem;color:var(--primary);">Résultat : ${correct} / ${q.questions.length} (${pct}%)</strong>
+              <div style="font-size:0.88rem;color:var(--muted);">Consultez les corrections détaillées ci-dessous.</div>
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="startQuiz('${q.id}')">↻ Recommencer</button>
+          </div>
+        `;
+      }
+
+      root.innerHTML = `
+        <button class="btn btn-outline btn-sm" style="margin-bottom:1rem;" onclick="stopQuizTimer(); activeQuiz=null; render()">← Retour aux quiz</button>
+        <div class="panel">
+          <div class="quiz-header">
+            <div>
+              <span class="badge">${escapeHtml(q.subject)}</span>
+              <h2 style="margin-top:0.35rem;">${escapeHtml(q.title)}</h2>
+            </div>
+            <div class="timer-pill" id="quizTimer">${formatTime(Math.max(0, quizSecondsLeft))}</div>
+          </div>
+          ${scoreHtml}
+          ${q.questions.map((item, qIdx) => `
+            <div class="question-box">
+              <div style="font-weight:700;margin-bottom:0.5rem;">Question ${qIdx + 1}. ${escapeHtml(item.question)}</div>
+              ${item.options.map((opt, oIdx) => {
+                let cls = 'option-btn';
+                if (!quizSubmitted && quizAnswers[qIdx] === oIdx) cls += ' selected';
+                if (quizSubmitted) {
+                  if (oIdx === item.correctIndex) cls += ' correct';
+                  else if (quizAnswers[qIdx] === oIdx) cls += ' wrong';
+                }
+                return `<button class="${cls}" onclick="selectAnswer(${qIdx}, ${oIdx})">${escapeHtml(opt)}</button>`;
+              }).join('')}
+              ${quizSubmitted && item.explanation ? `<div style="margin-top:0.65rem;font-size:0.88rem;color:var(--muted);">💡 <strong>Explication :</strong> ${escapeHtml(item.explanation)}</div>` : ''}
+            </div>
+          `).join('')}
+          ${!quizSubmitted ? `<button class="btn btn-primary" onclick="submitQuiz()">Valider mes réponses</button>` : ''}
+        </div>
+      `;
+    }
+
+    /* ANNOUNCEMENTS */
+    function renderAnnouncements(root) {
+      root.innerHTML = `
+        <h2 style="font-size:1.45rem;margin-bottom:0.35rem;">📢 Annonces & Actualités</h2>
+        <p style="color:var(--muted);margin-bottom:1.25rem;">Informations importantes, dates d'examens et nouveautés.</p>
+        ${appData.announcements.length ? appData.announcements.map(a => `
+          <div class="announcement-item ${a.priority === 'important' ? 'important' : ''}">
+            <div class="card-top" style="margin-bottom:0.45rem;">
+              <strong>${escapeHtml(a.title)}</strong>
+              <span class="badge ${a.priority === 'important' ? 'badge-danger' : 'badge-neutral'}">${escapeHtml(a.date || '')}</span>
+            </div>
+            <p style="color:var(--muted);font-size:0.94rem;">${escapeHtml(a.content)}</p>
+          </div>
+        `).join('') : '<div class="panel">Aucune annonce pour le moment.</div>'}
+      `;
+    }
+
+    /* PROGRESS */
+    function renderProgress(root) {
+      const prog = getProgress();
+      const totalCourses = appData.courses.length;
+      const doneCount = appData.courses.filter(c => prog.completedCourses.includes(c.id)).length;
+      const coursePct = totalCourses ? Math.round((doneCount / totalCourses) * 100) : 0;
+      const scores = Object.values(prog.quizScores);
+      const avgScore = scores.length ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length) : 0;
+
+      root.innerHTML = `
+        <h2 style="font-size:1.45rem;margin-bottom:0.35rem;">📈 Ma Progression</h2>
+        <p style="color:var(--muted);margin-bottom:1.25rem;">Sauvegardée automatiquement dans votre navigateur (100 % privé et instantané).</p>
+
+        <div class="grid" style="margin-bottom:1.25rem;">
+          <div class="panel">
+            <div style="color:var(--muted);font-size:0.88rem;">Cours terminés</div>
+            <div style="font-size:1.8rem;font-weight:800;margin-top:0.2rem;">${doneCount} / ${totalCourses} (${coursePct}%)</div>
+            <div class="progress-track"><div class="progress-fill" style="width:${coursePct}%"></div></div>
+          </div>
+          <div class="panel">
+            <div style="color:var(--muted);font-size:0.88rem;">Moyenne aux quiz</div>
+            <div style="font-size:1.8rem;font-weight:800;margin-top:0.2rem;">${scores.length ? avgScore + '%' : '—'}</div>
+            <div style="color:var(--muted);font-size:0.84rem;margin-top:0.4rem;">${scores.length} quiz complété(s) sur ${appData.quizzes.length}</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.75rem;margin-bottom:1rem;">
+            <h3>Détail par cours</h3>
+            <button class="btn btn-outline btn-sm" onclick="if(confirm('Réinitialiser votre progression locale ?')) { localStorage.removeItem(PROGRESS_KEY); render(); showToast('Progression réinitialisée.'); }">Réinitialiser</button>
+          </div>
+          ${appData.courses.map(c => {
+            const done = prog.completedCourses.includes(c.id);
+            return `
+              <div class="list-row">
+                <div>
+                  <strong>${escapeHtml(c.title)}</strong>
+                  <div style="font-size:0.82rem;color:var(--muted);">${escapeHtml(c.subject)} • ${escapeHtml(c.level)}</div>
+                </div>
+                <button class="btn btn-sm ${done ? 'btn-success' : 'btn-outline'}" onclick="toggleCourseComplete('${c.id}')">
+                  ${done ? '✓ Terminé' : 'Marquer terminé'}
+                </button>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    /* ADMIN MODAL */
+    function openAdminGate() {
+      document.getElementById('pinInput').value = '';
+      document.getElementById('pinError').style.display = 'none';
+      document.getElementById('pinModal').classList.add('open');
+      setTimeout(() => document.getElementById('pinInput').focus(), 50);
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function verifyPin() {
+      const val = document.getElementById('pinInput').value.trim();
+      const expected = String((appData.settings && appData.settings.adminPin) || '1234');
+      if (val === expected) {
+        closeModal('pinModal');
+        document.getElementById('adminModal').classList.add('open');
+        switchAdminTab('courses');
+      } else {
+        document.getElementById('pinError').style.display = 'block';
+      }
+    }
+
+    function switchAdminTab(tab) {
+      currentAdminTab = tab;
+      editingCourseId = null;
+      document.querySelectorAll('#adminModal .admin-tabs .nav-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.atab === tab);
+      });
+      renderAdminBody();
+    }
+
+    function renderAdminBody() {
+      const body = document.getElementById('adminBody');
+      if (currentAdminTab === 'courses') {
+        const c = editingCourseId ? appData.courses.find(x => x.id === editingCourseId) : null;
+        body.innerHTML = `
+          <h3 style="margin-bottom:0.75rem;">${c ? 'Modifier le cours' : 'Ajouter un nouveau cours'}</h3>
+          <div class="form-grid">
+            <div class="form-group"><label>Titre du cours *</label><input id="cTitle" class="form-input" value="${escapeHtml(c?.title || '')}" placeholder="Ex: Limites et continuité" /></div>
+            <div class="form-group"><label>Matière *</label><input id="cSubject" class="form-input" value="${escapeHtml(c?.subject || '')}" placeholder="Ex: Mathématiques" /></div>
+            <div class="form-group"><label>Niveau</label><input id="cLevel" class="form-input" value="${escapeHtml(c?.level || 'Terminale / Bac')}" /></div>
+            <div class="form-group"><label>Durée</label><input id="cDuration" class="form-input" value="${escapeHtml(c?.duration || '40 min')}" /></div>
+          </div>
+          <div class="form-grid">
+            <div class="form-group"><label>Lien YouTube (optionnel)</label><input id="cYoutube" class="form-input" value="${escapeHtml(c?.youtubeUrl || '')}" placeholder="https://www.youtube.com/watch?v=..." /></div>
+            <div class="form-group"><label>Lien PDF (optionnel)</label><input id="cPdf" class="form-input" value="${escapeHtml(c?.pdfUrl || '')}" placeholder="https://..." /></div>
+          </div>
+          <div class="form-group"><label>Description courte</label><input id="cDesc" class="form-input" value="${escapeHtml(c?.description || '')}" /></div>
+          <div class="form-group"><label>Résumé / Notes de cours</label><textarea id="cSummary" class="form-textarea">${escapeHtml(c?.summary || '')}</textarea></div>
+          <div style="display:flex;gap:0.5rem;margin-bottom:1.5rem;">
+            <button class="btn btn-primary" onclick="saveAdminCourse()">${c ? 'Mettre à jour' : '+ Ajouter le cours'}</button>
+            ${c ? `<button class="btn btn-outline" onclick="editingCourseId=null; renderAdminBody()">Annuler</button>` : ''}
+          </div>
+          <h3 style="margin-bottom:0.65rem;">Cours existants (${appData.courses.length})</h3>
+          ${appData.courses.map(item => `
+            <div class="list-row">
+              <div><strong>${escapeHtml(item.title)}</strong> <span class="badge">${escapeHtml(item.subject)}</span></div>
+              <div style="display:flex;gap:0.4rem;">
+                <button class="btn btn-outline btn-sm" onclick="editingCourseId='${item.id}'; renderAdminBody()">Modifier</button>
+                <button class="btn btn-danger btn-sm" onclick="deleteCourse('${item.id}')">Supprimer</button>
+              </div>
+            </div>
+          `).join('')}
+        `;
+      } else if (currentAdminTab === 'quizzes') {
+        body.innerHTML = `
+          <h3 style="margin-bottom:0.75rem;">Ajouter un quiz rapide (1 question de départ, extensible)</h3>
+          <div class="form-grid">
+            <div class="form-group"><label>Titre du quiz *</label><input id="qTitle" class="form-input" placeholder="Ex: Quiz Chapitre 2" /></div>
+            <div class="form-group"><label>Matière *</label><input id="qSubject" class="form-input" placeholder="Ex: Physique" /></div>
+            <div class="form-group"><label>Durée (minutes)</label><input id="qTime" type="number" class="form-input" value="5" min="1" /></div>
+          </div>
+          <div class="form-group"><label>Question *</label><input id="qText" class="form-input" placeholder="Votre question..." /></div>
+          <div class="form-grid">
+            <div class="form-group"><label>Réponse A *</label><input id="qOpt0" class="form-input" /></div>
+            <div class="form-group"><label>Réponse B *</label><input id="qOpt1" class="form-input" /></div>
+            <div class="form-group"><label>Réponse C</label><input id="qOpt2" class="form-input" /></div>
+            <div class="form-group"><label>Réponse D</label><input id="qOpt3" class="form-input" /></div>
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Bonne réponse</label>
+              <select id="qCorrect" class="select-input">
+                <option value="0">Réponse A</option>
+                <option value="1">Réponse B</option>
+                <option value="2">Réponse C</option>
+                <option value="3">Réponse D</option>
+              </select>
+            </div>
+            <div class="form-group"><label>Explication</label><input id="qExp" class="form-input" placeholder="Pourquoi est-ce la bonne réponse ?" /></div>
+          </div>
+          <button class="btn btn-primary" style="margin-bottom:1.5rem;" onclick="addAdminQuiz()">+ Créer le quiz</button>
+
+          <h3 style="margin-bottom:0.65rem;">Quiz existants (${appData.quizzes.length})</h3>
+          ${appData.quizzes.map(item => `
+            <div class="list-row">
+              <div><strong>${escapeHtml(item.title)}</strong> <span class="badge">${item.questions.length} Q</span></div>
+              <button class="btn btn-danger btn-sm" onclick="deleteQuiz('${item.id}')">Supprimer</button>
+            </div>
+          `).join('')}
+        `;
+      } else if (currentAdminTab === 'announcements') {
+        body.innerHTML = `
+          <h3 style="margin-bottom:0.75rem;">Publier une annonce</h3>
+          <div class="form-grid">
+            <div class="form-group"><label>Titre *</label><input id="aTitle" class="form-input" placeholder="Ex: Date de l'examen blanc" /></div>
+            <div class="form-group">
+              <label>Importance</label>
+              <select id="aPrio" class="select-input">
+                <option value="normal">Normale</option>
+                <option value="important">Importante (rouge)</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group"><label>Message *</label><textarea id="aContent" class="form-textarea"></textarea></div>
+          <button class="btn btn-primary" style="margin-bottom:1.5rem;" onclick="addAnnouncement()">+ Ajouter l'annonce</button>
+
+          <h3 style="margin-bottom:0.65rem;">Annonces existantes (${appData.announcements.length})</h3>
+          ${appData.announcements.map(item => `
+            <div class="list-row">
+              <div><strong>${escapeHtml(item.title)}</strong> <span style="font-size:0.8rem;color:var(--muted);">(${escapeHtml(item.date)})</span></div>
+              <button class="btn btn-danger btn-sm" onclick="deleteAnnouncement('${item.id}')">Supprimer</button>
+            </div>
+          `).join('')}
+        `;
+      } else if (currentAdminTab === 'settings') {
+        const s = appData.settings;
+        body.innerHTML = `
+          <h3 style="margin-bottom:0.75rem;">Personnalisation de la plateforme</h3>
+          <div class="form-grid">
+            <div class="form-group"><label>Nom de la plateforme</label><input id="sName" class="form-input" value="${escapeHtml(s.platformName)}" /></div>
+            <div class="form-group"><label>Couleur principale</label><input id="sColor" type="color" class="form-input" style="height:44px;padding:4px;" value="${escapeHtml(s.primaryColor || '#2563eb')}" /></div>
+            <div class="form-group"><label>Code PIN Admin</label><input id="sPin" class="form-input" value="${escapeHtml(s.adminPin || '1234')}" /></div>
+          </div>
+          <div class="form-group"><label>Slogan / Sous-titre</label><input id="sTagline" class="form-input" value="${escapeHtml(s.tagline || '')}" /></div>
+          <button class="btn btn-primary" onclick="saveSettings()">Enregistrer les paramètres</button>
+        `;
+      } else if (currentAdminTab === 'publish') {
+        const jsonStr = JSON.stringify(appData, null, 2);
+        body.innerHTML = `
+          <h3 style="margin-bottom:0.4rem;">🚀 Publier vos modifications sur GitHub</h3>
+          <p style="color:var(--muted);font-size:0.9rem;margin-bottom:1rem;">
+            Pour mettre à jour le site pour tous vos étudiants : téléchargez <strong>data.json</strong> ci-dessous, puis remplacez le fichier <strong>data.json</strong> dans votre dépôt GitHub (<em>Add file → Upload files → Commit changes</em>). Cloudflare déploie automatiquement en 30 secondes.
+          </p>
+          <div style="display:flex;gap:0.6rem;flex-wrap:wrap;margin-bottom:1rem;">
+            <button class="btn btn-primary" onclick="downloadDataJson()">⬇ Télécharger data.json</button>
+            <button class="btn btn-outline" onclick="copyDataJson()">📋 Copier le contenu JSON</button>
+          </div>
+          <textarea id="exportJsonBox" class="code-box" readonly>${escapeHtml(jsonStr)}</textarea>
+        `;
+      }
+    }
+
+    function saveAdminCourse() {
+      const title = document.getElementById('cTitle').value.trim();
+      const subject = document.getElementById('cSubject').value.trim();
+      if (!title || !subject) return showToast('Titre et matière obligatoires.');
+      const payload = {
+        id: editingCourseId || ('course-' + Date.now()),
+        title,
+        subject,
+        level: document.getElementById('cLevel').value.trim() || 'Tous niveaux',
+        duration: document.getElementById('cDuration').value.trim() || '30 min',
+        youtubeUrl: document.getElementById('cYoutube').value.trim(),
+        pdfUrl: document.getElementById('cPdf').value.trim(),
+        description: document.getElementById('cDesc').value.trim(),
+        summary: document.getElementById('cSummary').value.trim()
+      };
+      if (editingCourseId) {
+        const idx = appData.courses.findIndex(x => x.id === editingCourseId);
+        if (idx >= 0) appData.courses[idx] = payload;
+        editingCourseId = null;
+        showToast('Cours mis à jour ! Pensez à exporter data.json.');
+      } else {
+        appData.courses.unshift(payload);
+        showToast('Cours ajouté ! Pensez à exporter data.json.');
+      }
+      render();
+      renderAdminBody();
+    }
+
+    function deleteCourse(id) {
+      appData.courses = appData.courses.filter(x => x.id !== id);
+      render();
+      renderAdminBody();
+      showToast('Cours supprimé.');
+    }
+
+    function addAdminQuiz() {
+      const title = document.getElementById('qTitle').value.trim();
+      const subject = document.getElementById('qSubject').value.trim();
+      const qText = document.getElementById('qText').value.trim();
+      const opts = [0,1,2,3].map(i => document.getElementById('qOpt' + i).value.trim()).filter(Boolean);
+      if (!title || !subject || !qText || opts.length < 2) return showToast('Remplissez le titre, la matière, la question et au moins 2 réponses.');
+      let correctIndex = parseInt(document.getElementById('qCorrect').value, 10);
+      if (correctIndex >= opts.length) correctIndex = 0;
+      appData.quizzes.unshift({
+        id: 'quiz-' + Date.now(),
+        title,
+        subject,
+        timeLimitMinutes: Math.max(1, parseInt(document.getElementById('qTime').value, 10) || 5),
+        questions: [{
+          question: qText,
+          options: opts,
+          correctIndex,
+          explanation: document.getElementById('qExp').value.trim()
+        }]
+      });
+      render();
+      renderAdminBody();
+      showToast('Quiz ajouté ! Pensez à exporter data.json.');
+    }
+
+    function deleteQuiz(id) {
+      appData.quizzes = appData.quizzes.filter(x => x.id !== id);
+      render();
+      renderAdminBody();
+      showToast('Quiz supprimé.');
+    }
+
+    function addAnnouncement() {
+      const title = document.getElementById('aTitle').value.trim();
+      const content = document.getElementById('aContent').value.trim();
+      if (!title || !content) return showToast('Titre et message obligatoires.');
+      appData.announcements.unshift({
+        id: 'ann-' + Date.now(),
+        title,
+        date: new Date().toISOString().slice(0, 10),
+        priority: document.getElementById('aPrio').value,
+        content
+      });
+      render();
+      renderAdminBody();
+      showToast('Annonce ajoutée ! Pensez à exporter data.json.');
+    }
+
+    function deleteAnnouncement(id) {
+      appData.announcements = appData.announcements.filter(x => x.id !== id);
+      render();
+      renderAdminBody();
+      showToast('Annonce supprimée.');
+    }
+
+    function saveSettings() {
+      appData.settings.platformName = document.getElementById('sName').value.trim() || 'EduFlow Academy';
+      appData.settings.primaryColor = document.getElementById('sColor').value || '#2563eb';
+      appData.settings.adminPin = document.getElementById('sPin').value.trim() || '1234';
+      appData.settings.tagline = document.getElementById('sTagline').value.trim();
+      applyBranding();
+      render();
+      showToast('Paramètres enregistrés ! Pensez à exporter data.json.');
+    }
+
+    function downloadDataJson() {
+      const blob = new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'data.json';
+      a.click();
+      URL.revokeObjectURL(a.href);
+      showToast('Fichier data.json téléchargé !');
+    }
+
+    async function copyDataJson() {
+      try {
+        await navigator.clipboard.writeText(JSON.stringify(appData, null, 2));
+        showToast('Contenu JSON copié !');
+      } catch {
+        const box = document.getElementById('exportJsonBox');
+        box.select();
+        document.execCommand('copy');
+        showToast('Contenu JSON copié !');
+      }
+    }
+
+    loadPlatformData();
+  </script>
+</body>
+</html>
