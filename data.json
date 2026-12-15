@@ -1,0 +1,217 @@
+{
+  "settings": {
+    "platformName": "EduFlow Academy",
+    "tagline": "Plateforme d'apprentissage gratuite, rapide et accessible à tous",
+    "primaryColor": "#2563eb",
+    "adminPin": "1234"
+  },
+  "announcements": [
+    {
+      "id": "ann-1",
+      "title": "Bienvenue sur la plateforme EduFlow Academy !",
+      "date": "2026-12-15",
+      "priority": "important",
+      "content": "Tous les cours, vidéos et quiz chronométrés sont désormais accessibles gratuitement 24h/24. Pensez à marquer chaque cours comme terminé pour suivre votre progression."
+    },
+    {
+      "id": "ann-2",
+      "title": "Nouveaux examens blancs ajoutés cette semaine",
+      "date": "2026-12-12",
+      "priority": "normal",
+      "content": "Trois nouveaux quiz chronométrés avec correction détaillée sont disponibles dans l'onglet Quiz pour préparer vos contrôles."
+    }
+  ],
+  "courses": [
+    {
+      "id": "course-1",
+      "title": "Fonctions exponentielles et logarithmes",
+      "subject": "Mathématiques",
+      "level": "Terminale / Bac",
+      "duration": "45 min",
+      "description": "Maîtrisez les propriétés fondamentales, les limites remarquables, les dérivées et l'étude complète des fonctions exponentielles et logarithmes.",
+      "youtubeUrl": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+      "pdfUrl": "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf",
+      "summary": "Points clés :\n- Définition et domaine de définition de ln(x) et exp(x)\n- Règles de calcul algébrique\n- Croissances comparées en +∞ et en 0\n- Résolution d'équations et d'inéquations types examen."
+    },
+    {
+      "id": "course-2",
+      "title": "Les lois de Newton et mécanique du point",
+      "subject": "Physique-Chimie",
+      "level": "Terminale / Bac",
+      "duration": "50 min",
+      "description": "Comprenez les trois lois de Newton, le bilan des forces, le mouvement sur un plan incliné et les chutes libres avec exercices corrigés.",
+      "youtubeUrl": "https://www.youtube.com/watch?v=kKKM8Y-u7ds",
+      "pdfUrl": "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf",
+      "summary": "Points clés :\n- Principe d'inertie (1ère loi)\n- Relation fondamentale de la dynamique : ΣF = m·a\n- Principe des actions réciproques\n- Méthode de projection sur un repère orthonormé."
+    },
+    {
+      "id": "course-3",
+      "title": "Génétique et expression de l'information génétique",
+      "subject": "SVT",
+      "level": "Terminale / Bac",
+      "duration": "40 min",
+      "description": "De l'ADN aux protéines : transcription, traduction, code génétique et mécanismes des mutations cellulaires.",
+      "youtubeUrl": "https://www.youtube.com/watch?v=gG7uCskUOrA",
+      "pdfUrl": "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf",
+      "summary": "Points clés :\n- Structure de l'ADN et réplication semi-conservative\n- Synthèse de l'ARNm dans le noyau\n- Traduction par les ribosomes dans le cytoplasme."
+    },
+    {
+      "id": "course-4",
+      "title": "Introduction à l'algorithmique et Python",
+      "subject": "Informatique",
+      "level": "Université / Prépa",
+      "duration": "55 min",
+      "description": "Apprenez les bases solides de la programmation : variables, boucles, fonctions, listes et complexité algorithmique.",
+      "youtubeUrl": "https://www.youtube.com/watch?v=rfscVS0vtbw",
+      "pdfUrl": "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf",
+      "summary": "Points clés :\n- Types de données et conditions (if / elif / else)\n- Boucles for et while\n- Découpage en fonctions réutilisables\n- Bonnes pratiques de débogage."
+    },
+    {
+      "id": "course-5",
+      "title": "Méthodologie de la dissertation et synthèse",
+      "subject": "Français",
+      "level": "Lycée / Bac",
+      "duration": "35 min",
+      "description": "Structurez efficacement votre introduction, construisez un plan dialectique solide et soignez les transitions pour maximiser votre note.",
+      "youtubeUrl": "https://www.youtube.com/watch?v=2t_2G1s1f5k",
+      "pdfUrl": "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf",
+      "summary": "Points clés :\n- Analyser le sujet et formuler une problématique claire\n- Construire 2 ou 3 grandes parties équilibrées\n- Rédiger une conclusion avec ouverture pertinente."
+    },
+    {
+      "id": "course-6",
+      "title": "Anglais académique : Grammaire & Essai",
+      "subject": "Anglais",
+      "level": "Tous niveaux",
+      "duration": "30 min",
+      "description": "Maîtrisez les temps essentiels, les connecteurs logiques et la structure d'un paragraphe argumentatif en anglais.",
+      "youtubeUrl": "https://www.youtube.com/watch?v=juKd26qkNAw",
+      "pdfUrl": "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf",
+      "summary": "Points clés :\n- Present Perfect vs Past Simple\n- Connecteurs logiques (However, Furthermore, Therefore)\n- Structurer un essai clair (Topic sentence + Example)."
+    }
+  ],
+  "quizzes": [
+    {
+      "id": "quiz-1",
+      "title": "Quiz Express : Exponentielle & Logarithme",
+      "subject": "Mathématiques",
+      "timeLimitMinutes": 5,
+      "questions": [
+        {
+          "question": "Quelle est la dérivée de la fonction f(x) = ln(x) pour x > 0 ?",
+          "options": [
+            "1/x",
+            "e^x",
+            "x",
+            "-1/x²"
+          ],
+          "correctIndex": 0,
+          "explanation": "La dérivée de ln(x) sur ]0, +∞[ est bien 1/x."
+        },
+        {
+          "question": "Quelle est la valeur de e^0 ?",
+          "options": [
+            "0",
+            "1",
+            "e",
+            "Indéterminée"
+          ],
+          "correctIndex": 1,
+          "explanation": "Pour tout nombre non nul élevé à la puissance 0, le résultat vaut 1, donc e^0 = 1."
+        },
+        {
+          "question": "Pour a > 0 et b > 0, à quoi est égal ln(a × b) ?",
+          "options": [
+            "ln(a) × ln(b)",
+            "ln(a) - ln(b)",
+            "ln(a) + ln(b)",
+            "ln(a)^b"
+          ],
+          "correctIndex": 2,
+          "explanation": "Le logarithme transforme un produit en somme : ln(a × b) = ln(a) + ln(b)."
+        }
+      ]
+    },
+    {
+      "id": "quiz-2",
+      "title": "Quiz Physique : Lois de Newton",
+      "subject": "Physique-Chimie",
+      "timeLimitMinutes": 5,
+      "questions": [
+        {
+          "question": "Quelle est l'unité de la force dans le Système International (SI) ?",
+          "options": [
+            "Le Joule (J)",
+            "Le Watt (W)",
+            "Le Newton (N)",
+            "Le Pascal (Pa)"
+          ],
+          "correctIndex": 2,
+          "explanation": "L'unité internationale de force est le Newton (N), équivalent à 1 kg·m·s⁻²."
+        },
+        {
+          "question": "Selon la deuxième loi de Newton, si la somme des forces est nulle dans un référentiel galiléen, alors :",
+          "options": [
+            "Le corps accélère constamment",
+            "Le vecteur vitesse est constant",
+            "La masse devient nulle",
+            "Le corps s'arrête immédiatement"
+          ],
+          "correctIndex": 1,
+          "explanation": "Si ΣF = 0, alors l'accélération a = 0, donc le vecteur vitesse est constant (repos ou mouvement rectiligne uniforme)."
+        },
+        {
+          "question": "Que vaut approximativement l'intensité de la pesanteur g sur Terre ?",
+          "options": [
+            "3,14 m/s²",
+            "9,81 m/s²",
+            "15,2 m/s²",
+            "1,62 m/s²"
+          ],
+          "correctIndex": 1,
+          "explanation": "À la surface de la Terre, g ≈ 9,81 m/s² (souvent arrondi à 9,8 ou 10 m/s² en exercice)."
+        }
+      ]
+    },
+    {
+      "id": "quiz-3",
+      "title": "Quiz Informatique : Bases de Python",
+      "subject": "Informatique",
+      "timeLimitMinutes": 5,
+      "questions": [
+        {
+          "question": "Quel mot-clé permet de définir une fonction en Python ?",
+          "options": [
+            "function",
+            "func",
+            "def",
+            "define"
+          ],
+          "correctIndex": 2,
+          "explanation": "En Python, on déclare toujours une fonction avec le mot-clé 'def'."
+        },
+        {
+          "question": "Que renvoie len([10, 20, 30, 40]) en Python ?",
+          "options": [
+            "3",
+            "4",
+            "40",
+            "100"
+          ],
+          "correctIndex": 1,
+          "explanation": "La fonction len() renvoie le nombre d'éléments dans la liste, soit 4."
+        },
+        {
+          "question": "Quel symbole introduit un commentaire sur une ligne en Python ?",
+          "options": [
+            "//",
+            "/*",
+            "#",
+            "--"
+          ],
+          "correctIndex": 2,
+          "explanation": "En Python, le caractère dièse (#) sert à écrire un commentaire."
+        }
+      ]
+    }
+  ]
+}
